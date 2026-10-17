@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
  * Para integrar o Lovable Cloud, substitua as funções deste módulo por
  * chamadas ao banco mantendo a mesma interface (list/add/update/remove).
  */
-export type Row = { id: string; createdAt: string; [k: string]: string };
+export type Row = Record<string, string> & { id: string; createdAt: string };
 
 export type CollectionKey =
   | "alertas"

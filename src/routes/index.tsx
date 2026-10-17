@@ -20,14 +20,14 @@ function Dashboard() {
   const alertas = useCollection("alertas");
   const ocorrencias = useCollection("ocorrencias");
   const acoes = useCollection("acoes");
-  const pendentes = alertas.filter((a) => a.status !== "Resolvido");
-  const criticos = pendentes.filter((a) => a.prioridade === "Crítica" || a.prioridade === "Alta");
-  const resolvidas = ocorrencias.filter((o) => o.status === "Resolvida");
+  const pendentes = alertas.filter((a) => a["status"] !== "Resolvido");
+  const criticos = pendentes.filter((a) => a["prioridade"] === "Crítica" || a["prioridade"] === "Alta");
+  const resolvidas = ocorrencias.filter((o) => o["status"] === "Resolvida");
   const cards = [
     { label: "Riscos alta/crítica", value: criticos.length, icon: AlertTriangle, tone: "text-alert" },
     { label: "Alertas pendentes", value: pendentes.length, icon: Bell, tone: "text-alert" },
     { label: "Ocorrências resolvidas", value: resolvidas.length, icon: CheckCircle2, tone: "text-success" },
-    { label: "Ações em aberto", value: acoes.filter((a) => a.status !== "Concluída").length, icon: ClipboardCheck, tone: "text-primary" },
+    { label: "Ações em aberto", value: acoes.filter((a) => a["status"] !== "Concluída").length, icon: ClipboardCheck, tone: "text-primary" },
   ];
   return (
     <div className="space-y-6">
@@ -57,8 +57,8 @@ function Dashboard() {
             <ul className="divide-y divide-border">
               {pendentes.slice(0, 5).map((a) => (
                 <li key={a.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                  <span>{a.categoria} — {a.setor}</span>
-                  <Badge value={a.prioridade} />
+                  <span>{a["categoria"]} — {a["setor"]}</span>
+                  <Badge value={a["prioridade"] ?? ""} />
                 </li>
               ))}
             </ul>

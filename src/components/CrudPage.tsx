@@ -124,7 +124,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
                   <tr key={r.id} className="border-t border-border">
                     {tableFields.map((f) => (
                       <td key={f.name} className="px-4 py-3">
-                        {f.type === "select" ? <Badge value={r[f.name]} /> : fmt(r[f.name], f.type)}
+                        {f.type === "select" ? <Badge value={r[f.name] ?? ""} /> : fmt(r[f.name], f.type)}
                       </td>
                     ))}
                     <td className="px-4 py-3 text-right"><RowActions r={r} /></td>
@@ -137,14 +137,14 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
             {visible.map((r) => (
               <div key={r.id} className="rounded-lg border border-border bg-card p-4">
                 <div className="mb-2 flex justify-between gap-2">
-                  <strong>{r[fields[0].name]}</strong>
+                  <strong>{r[fields[0]!.name]}</strong>
                   <RowActions r={r} />
                 </div>
                 <dl className="grid grid-cols-2 gap-2 text-xs">
                   {tableFields.slice(1).map((f) => (
                     <div key={f.name}>
                       <dt className="text-muted-foreground">{f.label}</dt>
-                      <dd>{f.type === "select" ? <Badge value={r[f.name]} /> : fmt(r[f.name], f.type)}</dd>
+                      <dd>{f.type === "select" ? <Badge value={r[f.name] ?? ""} /> : fmt(r[f.name], f.type)}</dd>
                     </div>
                   ))}
                 </dl>
