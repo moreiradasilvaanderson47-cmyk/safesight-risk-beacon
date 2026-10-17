@@ -14,16 +14,315 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      acoes: {
+        Row: {
+          created_at: string
+          descricao: string | null
+          id: string
+          ocorrencia_id: string | null
+          prazo: string | null
+          responsavel_id: string | null
+          setor_id: string | null
+          status: string
+          tipo: string
+          titulo: string
+        }
+        Insert: {
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          ocorrencia_id?: string | null
+          prazo?: string | null
+          responsavel_id?: string | null
+          setor_id?: string | null
+          status?: string
+          tipo?: string
+          titulo: string
+        }
+        Update: {
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          ocorrencia_id?: string | null
+          prazo?: string | null
+          responsavel_id?: string | null
+          setor_id?: string | null
+          status?: string
+          tipo?: string
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "acoes_ocorrencia_id_fkey"
+            columns: ["ocorrencia_id"]
+            isOneToOne: false
+            referencedRelation: "ocorrencias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "acoes_responsavel_id_fkey"
+            columns: ["responsavel_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "acoes_setor_id_fkey"
+            columns: ["setor_id"]
+            isOneToOne: false
+            referencedRelation: "setores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      alertas: {
+        Row: {
+          camera_id: string | null
+          categoria: string
+          created_at: string
+          criado_por: string | null
+          descricao: string | null
+          horario: string
+          id: string
+          imagem_url: string | null
+          origem: string
+          prioridade: string
+          setor_id: string | null
+          status: string
+        }
+        Insert: {
+          camera_id?: string | null
+          categoria: string
+          created_at?: string
+          criado_por?: string | null
+          descricao?: string | null
+          horario?: string
+          id?: string
+          imagem_url?: string | null
+          origem?: string
+          prioridade?: string
+          setor_id?: string | null
+          status?: string
+        }
+        Update: {
+          camera_id?: string | null
+          categoria?: string
+          created_at?: string
+          criado_por?: string | null
+          descricao?: string | null
+          horario?: string
+          id?: string
+          imagem_url?: string | null
+          origem?: string
+          prioridade?: string
+          setor_id?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alertas_camera_id_fkey"
+            columns: ["camera_id"]
+            isOneToOne: false
+            referencedRelation: "cameras"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alertas_setor_id_fkey"
+            columns: ["setor_id"]
+            isOneToOne: false
+            referencedRelation: "setores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cameras: {
+        Row: {
+          created_at: string
+          id: string
+          modelo: string | null
+          nome: string
+          setor_id: string | null
+          status: string
+          url: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          modelo?: string | null
+          nome: string
+          setor_id?: string | null
+          status?: string
+          url?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          modelo?: string | null
+          nome?: string
+          setor_id?: string | null
+          status?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cameras_setor_id_fkey"
+            columns: ["setor_id"]
+            isOneToOne: false
+            referencedRelation: "setores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ocorrencias: {
+        Row: {
+          alerta_id: string | null
+          categoria: string
+          created_at: string
+          criado_por: string | null
+          data: string
+          descricao: string | null
+          gravidade: string
+          id: string
+          setor_id: string | null
+          status: string
+          titulo: string
+        }
+        Insert: {
+          alerta_id?: string | null
+          categoria: string
+          created_at?: string
+          criado_por?: string | null
+          data?: string
+          descricao?: string | null
+          gravidade?: string
+          id?: string
+          setor_id?: string | null
+          status?: string
+          titulo: string
+        }
+        Update: {
+          alerta_id?: string | null
+          categoria?: string
+          created_at?: string
+          criado_por?: string | null
+          data?: string
+          descricao?: string | null
+          gravidade?: string
+          id?: string
+          setor_id?: string | null
+          status?: string
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ocorrencias_alerta_id_fkey"
+            columns: ["alerta_id"]
+            isOneToOne: false
+            referencedRelation: "alertas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ocorrencias_setor_id_fkey"
+            columns: ["setor_id"]
+            isOneToOne: false
+            referencedRelation: "setores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          nome: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          id: string
+          nome?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          nome?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      setores: {
+        Row: {
+          created_at: string
+          id: string
+          local: string | null
+          nome: string
+          status: string
+          supervisor_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          local?: string | null
+          nome: string
+          status?: string
+          supervisor_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          local?: string | null
+          nome?: string
+          status?: string
+          supervisor_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "setores_supervisor_id_fkey"
+            columns: ["supervisor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      can_manage: { Args: { _user_id: string }; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "administrador" | "safety" | "supervisor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +449,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["administrador", "safety", "supervisor"],
+    },
   },
 } as const
