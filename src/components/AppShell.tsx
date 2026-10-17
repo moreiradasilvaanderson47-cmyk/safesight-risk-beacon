@@ -1,0 +1,57 @@
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { Bell, Building2, Camera, ClipboardCheck, History, LayoutDashboard, Menu, ShieldCheck, Users, X } from "lucide-react";
+
+const NAV = [
+  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/alertas", label: "Central de alertas", icon: Bell },
+  { to: "/setores", label: "Setores e supervisores", icon: Building2 },
+  { to: "/cameras", label: "Câmeras", icon: Camera },
+  { to: "/ocorrencias", label: "Histórico de ocorrências", icon: History },
+  { to: "/acoes", label: "Ações corretivas", icon: ClipboardCheck },
+  { to: "/usuarios", label: "Usuários", icon: Users },
+] as const;
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const nav = (
+    <nav className="space-y-1">
+      {NAV.map(({ to, label, icon: Icon }) => (
+        <Link
+          key={to}
+          to={to}
+          onClick={() => setOpen(false)}
+          activeOptions={{ exact: to === "/" }}
+          className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent"
+          activeProps={{ className: "bg-sidebar-accent !text-sidebar-foreground font-medium" }}
+        >
+          <Icon className="h-4 w-4" /> {label}
+        </Link>
+      ))}
+    </nav>
+  );
+  const brand = (
+    <div className="flex items-center gap-2 px-3 py-4">
+      <ShieldCheck className="h-7 w-7 text-alert" />
+      <span className="font-display text-lg font-bold text-sidebar-foreground">Safety Vision</span>
+    </div>
+  );
+  return (
+    <div className="min-h-screen bg-background lg:flex">
+      <aside className="hidden w-64 shrink-0 bg-sidebar p-3 lg:block">{brand}{nav}</aside>
+      <header className="flex items-center justify-between bg-sidebar px-3 lg:hidden">
+        {brand}
+        <button aria-label="Menu" onClick={() => setOpen(true)} className="p-2 text-sidebar-foreground"><Menu /></button>
+      </header>
+      {open && (
+        <div className="fixed inset-0 z-40 bg-foreground/50 lg:hidden" onClick={() => setOpen(false)}>
+          <aside className="h-full w-72 bg-sidebar p-3" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between">{brand}<button aria-label="Fechar" onClick={() => setOpen(false)} className="text-sidebar-foreground"><X /></button></div>
+            {nav}
+          </aside>
+        </div>
+      )}
+      <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+    </div>
+  );
+}
