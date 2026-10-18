@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, Bell, BrainCircuit, CheckCircle2, ClipboardCheck } from "lucide-react";
 import { useCollection } from "@/lib/store";
-import { DbNotice } from "@/components/DbNotice";
 import { Badge } from "@/components/CrudPage";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
       { title: "Dashboard | Safety Vision" },
@@ -35,7 +34,6 @@ function Dashboard() {
         <h1 className="font-display text-2xl font-bold">Dashboard</h1>
         <p className="text-sm text-muted-foreground">Visão geral da segurança do trabalho</p>
       </div>
-      <DbNotice />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map(({ label, value, icon: Icon, tone }) => (
           <div key={label} className="rounded-lg border border-border bg-card p-4">

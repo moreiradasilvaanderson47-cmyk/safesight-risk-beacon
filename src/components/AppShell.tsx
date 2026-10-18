@@ -1,6 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Bell, Building2, Camera, ClipboardCheck, History, LayoutDashboard, Menu, ShieldCheck, Users, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Bell, Building2, Camera, ClipboardCheck, History, LayoutDashboard, LogOut, Menu, ShieldCheck, Users, X } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -14,6 +16,16 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
   const nav = (
     <nav className="space-y-1">
       {NAV.map(({ to, label, icon: Icon }) => (
@@ -36,18 +48,31 @@ export function AppShell({ children }: { children: ReactNode }) {
       <span className="font-display text-lg font-bold text-sidebar-foreground">Safety Vision</span>
     </div>
   );
+  const signOutBtn = (
+    <button
+      onClick={handleSignOut}
+      className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent"
+    >
+      <LogOut className="h-4 w-4" /> Sair
+    </button>
+  );
   return (
     <div className="min-h-screen bg-background lg:flex">
-      <aside className="hidden w-64 shrink-0 bg-sidebar p-3 lg:block">{brand}{nav}</aside>
+      <aside className="hidden w-64 shrink-0 bg-sidebar p-3 lg:flex lg:flex-col">
+        {brand}
+        <div className="flex-1">{nav}</div>
+        {signOutBtn}
+      </aside>
       <header className="flex items-center justify-between bg-sidebar px-3 lg:hidden">
         {brand}
         <button aria-label="Menu" onClick={() => setOpen(true)} className="p-2 text-sidebar-foreground"><Menu /></button>
       </header>
       {open && (
         <div className="fixed inset-0 z-40 bg-foreground/50 lg:hidden" onClick={() => setOpen(false)}>
-          <aside className="h-full w-72 bg-sidebar p-3" onClick={(e) => e.stopPropagation()}>
+          <aside className="flex h-full w-72 flex-col bg-sidebar p-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between">{brand}<button aria-label="Fechar" onClick={() => setOpen(false)} className="text-sidebar-foreground"><X /></button></div>
-            {nav}
+            <div className="flex-1">{nav}</div>
+            {signOutBtn}
           </aside>
         </div>
       )}
