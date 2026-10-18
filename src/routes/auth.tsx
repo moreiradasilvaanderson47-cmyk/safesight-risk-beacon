@@ -1,0 +1,136 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { ShieldCheck } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title: "Entrar | Safety Vision" },
+      { name: "description", content: "Acesso ao Safety Vision com e-mail e senha." },
+      { property: "og:title", content: "Entrar | Safety Vision" },
+      { property: "og:description", content: "Acesso ao sistema de prevenção de acidentes." },
+    ],
+  }),
+  component: AuthPage,
+});
+
+const inputCls =
+  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring";
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [confirmSent, setConfirmSent] = useState(false);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      if (mode === "login") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
+        if (error) throw error;
+        navigate({ to: "/" });
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password: senha,
+          options: { data: { nome }, emailRedirectTo: window.location.origin },
+        });
+        if (error) throw error;
+        if (!data.session) {
+          setConfirmSent(true);
+        } else {
+          navigate({ to: "/" });
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error(mode === "login" ? "E-mail ou senha inválidos." : "Não foi possível criar a conta.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="w-full max-w-sm space-y-6">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <ShieldCheck className="h-10 w-10 text-alert" />
+          <h1 className="font-display text-2xl font-bold">Safety Vision</h1>
+          <p className="text-sm text-muted-foreground">Prevenção de acidentes do trabalho</p>
+        </div>
+
+        {confirmSent ? (
+          <div className="rounded-lg border border-border bg-card p-6 text-center text-sm">
+            <p className="font-medium">Confirme seu e-mail</p>
+            <p className="mt-2 text-muted-foreground">
+              Enviamos um link de confirmação para <strong>{email}</strong>. Depois de confirmar,
+              volte aqui para entrar.
+            </p>
+            <button
+              onClick={() => {
+                setConfirmSent(false);
+                setMode("login");
+              }}
+              className="mt-4 text-sm text-primary hover:underline"
+            >
+              Voltar para o login
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-4 rounded-lg border border-border bg-card p-6">
+            <h2 className="font-display text-lg font-semibold">
+              {mode === "login" ? "Entrar" : "Criar conta"}
+            </h2>
+            {mode === "signup" && (
+              <label className="block space-y-1 text-sm">
+                <span className="font-medium">Nome</span>
+                <input className={inputCls} value={nome} onChange={(e) => setNome(e.target.value)} required />
+              </label>
+            )}
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">E-mail</span>
+              <input
+                type="email"
+                className={inputCls}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </label>
+            <label className="block space-y-1 text-sm">
+              <span className="font-medium">Senha</span>
+              <input
+                type="password"
+                className={inputCls}
+                value={senha}
+                onChange={(e) => setSenha(e.target.value)}
+                minLength={6}
+                required
+              />
+            </label>
+            <button
+              disabled={busy}
+              className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+            >
+              {busy ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar conta"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode(mode === "login" ? "signup" : "login")}
+              className="w-full text-center text-sm text-primary hover:underline"
+            >
+              {mode === "login" ? "Não tem conta? Cadastre-se" : "Já tem conta? Entrar"}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
