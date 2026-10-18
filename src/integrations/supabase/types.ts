@@ -21,7 +21,9 @@ export type Database = {
           id: string
           ocorrencia_id: string | null
           prazo: string | null
+          responsavel: string | null
           responsavel_id: string | null
+          setor: string | null
           setor_id: string | null
           status: string
           tipo: string
@@ -33,7 +35,9 @@ export type Database = {
           id?: string
           ocorrencia_id?: string | null
           prazo?: string | null
+          responsavel?: string | null
           responsavel_id?: string | null
+          setor?: string | null
           setor_id?: string | null
           status?: string
           tipo?: string
@@ -45,7 +49,9 @@ export type Database = {
           id?: string
           ocorrencia_id?: string | null
           prazo?: string | null
+          responsavel?: string | null
           responsavel_id?: string | null
+          setor?: string | null
           setor_id?: string | null
           status?: string
           tipo?: string
@@ -87,6 +93,7 @@ export type Database = {
           imagem_url: string | null
           origem: string
           prioridade: string
+          setor: string | null
           setor_id: string | null
           status: string
         }
@@ -101,6 +108,7 @@ export type Database = {
           imagem_url?: string | null
           origem?: string
           prioridade?: string
+          setor?: string | null
           setor_id?: string | null
           status?: string
         }
@@ -115,6 +123,7 @@ export type Database = {
           imagem_url?: string | null
           origem?: string
           prioridade?: string
+          setor?: string | null
           setor_id?: string | null
           status?: string
         }
@@ -141,6 +150,7 @@ export type Database = {
           id: string
           modelo: string | null
           nome: string
+          setor: string | null
           setor_id: string | null
           status: string
           url: string | null
@@ -150,6 +160,7 @@ export type Database = {
           id?: string
           modelo?: string | null
           nome: string
+          setor?: string | null
           setor_id?: string | null
           status?: string
           url?: string | null
@@ -159,6 +170,7 @@ export type Database = {
           id?: string
           modelo?: string | null
           nome?: string
+          setor?: string | null
           setor_id?: string | null
           status?: string
           url?: string | null
@@ -183,6 +195,7 @@ export type Database = {
           descricao: string | null
           gravidade: string
           id: string
+          setor: string | null
           setor_id: string | null
           status: string
           titulo: string
@@ -196,6 +209,7 @@ export type Database = {
           descricao?: string | null
           gravidade?: string
           id?: string
+          setor?: string | null
           setor_id?: string | null
           status?: string
           titulo: string
@@ -209,6 +223,7 @@ export type Database = {
           descricao?: string | null
           gravidade?: string
           id?: string
+          setor?: string | null
           setor_id?: string | null
           status?: string
           titulo?: string
@@ -237,6 +252,7 @@ export type Database = {
           id: string
           nome: string
           status: string
+          telefone: string | null
         }
         Insert: {
           created_at?: string
@@ -244,6 +260,7 @@ export type Database = {
           id: string
           nome?: string
           status?: string
+          telefone?: string | null
         }
         Update: {
           created_at?: string
@@ -251,6 +268,7 @@ export type Database = {
           id?: string
           nome?: string
           status?: string
+          telefone?: string | null
         }
         Relationships: []
       }
@@ -262,6 +280,7 @@ export type Database = {
           nome: string
           status: string
           supervisor_id: string | null
+          supervisor_nome: string | null
         }
         Insert: {
           created_at?: string
@@ -270,6 +289,7 @@ export type Database = {
           nome: string
           status?: string
           supervisor_id?: string | null
+          supervisor_nome?: string | null
         }
         Update: {
           created_at?: string
@@ -278,6 +298,7 @@ export type Database = {
           nome?: string
           status?: string
           supervisor_id?: string | null
+          supervisor_nome?: string | null
         }
         Relationships: [
           {
@@ -288,6 +309,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      supervisores: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          nome: string
+          setor: string | null
+          telefone: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          nome: string
+          setor?: string | null
+          telefone?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          nome?: string
+          setor?: string | null
+          telefone?: string | null
+        }
+        Relationships: []
       }
       user_roles: {
         Row: {
