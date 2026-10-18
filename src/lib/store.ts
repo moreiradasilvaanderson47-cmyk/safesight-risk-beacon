@@ -46,7 +46,7 @@ const EMPTY: Row[] = [];
 const emit = () => listeners.forEach((l) => l());
 
 function toRow(r: Record<string, unknown>): Row {
-  const out: Row = { id: String(r.id), createdAt: String(r.created_at ?? "") };
+  const out: Row = { id: String(r["id"]), createdAt: String(r["created_at"] ?? "") };
   for (const [k, v] of Object.entries(r)) {
     if (k === "id" || k === "created_at") continue;
     out[k] = v == null ? "" : String(v);
@@ -75,7 +75,7 @@ async function load(k: CollectionKey) {
       if (e1) throw e1;
       if (e2) throw e2;
       const roleByUser = new Map((roles ?? []).map((r) => [r.user_id, r.role]));
-      cache.usuarios = (profiles ?? []).map((p) => ({
+      cache["usuarios"] = (profiles ?? []).map((p) => ({
         ...toRow(p as Record<string, unknown>),
         perfil: ROLE_TO_PERFIL[roleByUser.get(p.id) ?? ""] ?? "",
       }));
@@ -126,7 +126,7 @@ export const repo = {
   async update(k: CollectionKey, id: string, values: Record<string, string>) {
     if (k === "usuarios") {
       const { perfil, ...rest } = values;
-      const { error } = await supabase.from("profiles").update(clean(rest, true)).eq("id", id);
+      const { error } = await supabase.from("profiles").update(clean(rest, true) as never).eq("id", id);
       if (error) {
         console.error(error);
         toast.error("Não foi possível atualizar o usuário.");
