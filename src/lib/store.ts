@@ -132,7 +132,7 @@ export const repo = {
         toast.error("Não foi possível atualizar o usuário.");
         return;
       }
-      const role = PERFIL_TO_ROLE[perfil];
+      const role = perfil ? PERFIL_TO_ROLE[perfil] : undefined;
       if (role) {
         const { error: roleError } = await supabase
           .from("user_roles")
