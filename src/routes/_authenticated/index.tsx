@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, Bell, BrainCircuit, CheckCircle2, ClipboardCheck } from "lucide-react";
 import { useCollection } from "@/lib/store";
-import { DbNotice } from "@/components/DbNotice";
 import { Badge } from "@/components/CrudPage";
 
 export const Route = createFileRoute("/_authenticated/")({

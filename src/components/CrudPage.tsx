@@ -80,8 +80,6 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
           <Plus className="h-4 w-4" /> Novo {itemLabel}
         </button>
       </div>
-      <DbNotice />
-
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
