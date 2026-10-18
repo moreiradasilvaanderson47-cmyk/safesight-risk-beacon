@@ -4,7 +4,7 @@ import { useCollection } from "@/lib/store";
 import { DbNotice } from "@/components/DbNotice";
 import { Badge } from "@/components/CrudPage";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
       { title: "Dashboard | Safety Vision" },

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CrudPage } from "@/components/CrudPage";
 import { PERFIS } from "@/lib/options";
 
-export const Route = createFileRoute("/usuarios")({
+export const Route = createFileRoute("/_authenticated/usuarios")({
   head: () => ({
     meta: [
       { title: "Usuários | Safety Vision" },

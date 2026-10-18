@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CrudPage } from "@/components/CrudPage";
 import { CATEGORIAS } from "@/lib/options";
 
-export const Route = createFileRoute("/ocorrencias")({
+export const Route = createFileRoute("/_authenticated/ocorrencias")({
   head: () => ({
     meta: [
       { title: "Histórico de ocorrências | Safety Vision" },

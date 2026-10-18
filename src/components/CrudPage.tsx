@@ -1,7 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { repo, useCollection, type CollectionKey, type Row } from "@/lib/store";
-import { DbNotice } from "./DbNotice";
 
 export type Field = {
   name: string;

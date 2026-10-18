@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CrudPage } from "@/components/CrudPage";
 
-export const Route = createFileRoute("/setores")({
+export const Route = createFileRoute("/_authenticated/setores")({
   head: () => ({
     meta: [
       { title: "Setores e supervisores | Safety Vision" },

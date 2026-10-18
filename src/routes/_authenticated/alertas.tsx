@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CrudPage } from "@/components/CrudPage";
 import { CATEGORIAS, PRIORIDADES } from "@/lib/options";
 
-export const Route = createFileRoute("/alertas")({
+export const Route = createFileRoute("/_authenticated/alertas")({
   head: () => ({
     meta: [
       { title: "Central de alertas | Safety Vision" },

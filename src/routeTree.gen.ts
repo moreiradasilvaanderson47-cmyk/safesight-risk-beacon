@@ -9,82 +9,99 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AcoesRouteImport } from './routes/acoes'
-import { Route as AlertasRouteImport } from './routes/alertas'
-import { Route as CamerasRouteImport } from './routes/cameras'
-import { Route as OcorrenciasRouteImport } from './routes/ocorrencias'
-import { Route as SetoresRouteImport } from './routes/setores'
-import { Route as UsuariosRouteImport } from './routes/usuarios'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAcoesRouteImport } from './routes/_authenticated/acoes'
+import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
+import { Route as AuthenticatedCamerasRouteImport } from './routes/_authenticated/cameras'
+import { Route as AuthenticatedOcorrenciasRouteImport } from './routes/_authenticated/ocorrencias'
+import { Route as AuthenticatedSetoresRouteImport } from './routes/_authenticated/setores'
+import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AcoesRoute = AcoesRouteImport.update({
+const AuthenticatedAcoesRoute = AuthenticatedAcoesRouteImport.update({
   id: '/acoes',
   path: '/acoes',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AlertasRoute = AlertasRouteImport.update({
+const AuthenticatedAlertasRoute = AuthenticatedAlertasRouteImport.update({
   id: '/alertas',
   path: '/alertas',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const CamerasRoute = CamerasRouteImport.update({
+const AuthenticatedCamerasRoute = AuthenticatedCamerasRouteImport.update({
   id: '/cameras',
   path: '/cameras',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const OcorrenciasRoute = OcorrenciasRouteImport.update({
-  id: '/ocorrencias',
-  path: '/ocorrencias',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SetoresRoute = SetoresRouteImport.update({
+const AuthenticatedOcorrenciasRoute =
+  AuthenticatedOcorrenciasRouteImport.update({
+    id: '/ocorrencias',
+    path: '/ocorrencias',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSetoresRoute = AuthenticatedSetoresRouteImport.update({
   id: '/setores',
   path: '/setores',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const UsuariosRoute = UsuariosRouteImport.update({
+const AuthenticatedUsuariosRoute = AuthenticatedUsuariosRouteImport.update({
   id: '/usuarios',
   path: '/usuarios',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/acoes': typeof AcoesRoute
-  '/alertas': typeof AlertasRoute
-  '/cameras': typeof CamerasRoute
-  '/ocorrencias': typeof OcorrenciasRoute
-  '/setores': typeof SetoresRoute
-  '/usuarios': typeof UsuariosRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/auth': typeof AuthRoute
+  '/acoes': typeof AuthenticatedAcoesRoute
+  '/alertas': typeof AuthenticatedAlertasRoute
+  '/cameras': typeof AuthenticatedCamerasRoute
+  '/ocorrencias': typeof AuthenticatedOcorrenciasRoute
+  '/setores': typeof AuthenticatedSetoresRoute
+  '/usuarios': typeof AuthenticatedUsuariosRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/acoes': typeof AcoesRoute
-  '/alertas': typeof AlertasRoute
-  '/cameras': typeof CamerasRoute
-  '/ocorrencias': typeof OcorrenciasRoute
-  '/setores': typeof SetoresRoute
-  '/usuarios': typeof UsuariosRoute
+  '/auth': typeof AuthRoute
+  '/acoes': typeof AuthenticatedAcoesRoute
+  '/alertas': typeof AuthenticatedAlertasRoute
+  '/cameras': typeof AuthenticatedCamerasRoute
+  '/ocorrencias': typeof AuthenticatedOcorrenciasRoute
+  '/setores': typeof AuthenticatedSetoresRoute
+  '/usuarios': typeof AuthenticatedUsuariosRoute
+  '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/acoes': typeof AcoesRoute
-  '/alertas': typeof AlertasRoute
-  '/cameras': typeof CamerasRoute
-  '/ocorrencias': typeof OcorrenciasRoute
-  '/setores': typeof SetoresRoute
-  '/usuarios': typeof UsuariosRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/acoes': typeof AuthenticatedAcoesRoute
+  '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
+  '/_authenticated/cameras': typeof AuthenticatedCamerasRoute
+  '/_authenticated/ocorrencias': typeof AuthenticatedOcorrenciasRoute
+  '/_authenticated/setores': typeof AuthenticatedSetoresRoute
+  '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/acoes'
     | '/alertas'
     | '/cameras'
@@ -93,96 +110,126 @@ export interface FileRouteTypes {
     | '/usuarios'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/auth'
     | '/acoes'
     | '/alertas'
     | '/cameras'
     | '/ocorrencias'
     | '/setores'
     | '/usuarios'
+    | '/'
   id:
     | '__root__'
-    | '/'
-    | '/acoes'
-    | '/alertas'
-    | '/cameras'
-    | '/ocorrencias'
-    | '/setores'
-    | '/usuarios'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/acoes'
+    | '/_authenticated/alertas'
+    | '/_authenticated/cameras'
+    | '/_authenticated/ocorrencias'
+    | '/_authenticated/setores'
+    | '/_authenticated/usuarios'
+    | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AcoesRoute: typeof AcoesRoute
-  AlertasRoute: typeof AlertasRoute
-  CamerasRoute: typeof CamerasRoute
-  OcorrenciasRoute: typeof OcorrenciasRoute
-  SetoresRoute: typeof SetoresRoute
-  UsuariosRoute: typeof UsuariosRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/acoes': {
-      id: '/acoes'
+    '/_authenticated/acoes': {
+      id: '/_authenticated/acoes'
       path: '/acoes'
       fullPath: '/acoes'
-      preLoaderRoute: typeof AcoesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedAcoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/alertas': {
-      id: '/alertas'
+    '/_authenticated/alertas': {
+      id: '/_authenticated/alertas'
       path: '/alertas'
       fullPath: '/alertas'
-      preLoaderRoute: typeof AlertasRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedAlertasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/cameras': {
-      id: '/cameras'
+    '/_authenticated/cameras': {
+      id: '/_authenticated/cameras'
       path: '/cameras'
       fullPath: '/cameras'
-      preLoaderRoute: typeof CamerasRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedCamerasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/ocorrencias': {
-      id: '/ocorrencias'
+    '/_authenticated/ocorrencias': {
+      id: '/_authenticated/ocorrencias'
       path: '/ocorrencias'
       fullPath: '/ocorrencias'
-      preLoaderRoute: typeof OcorrenciasRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedOcorrenciasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/setores': {
-      id: '/setores'
+    '/_authenticated/setores': {
+      id: '/_authenticated/setores'
       path: '/setores'
       fullPath: '/setores'
-      preLoaderRoute: typeof SetoresRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedSetoresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/usuarios': {
-      id: '/usuarios'
+    '/_authenticated/usuarios': {
+      id: '/_authenticated/usuarios'
       path: '/usuarios'
       fullPath: '/usuarios'
-      preLoaderRoute: typeof UsuariosRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedUsuariosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAcoesRoute: typeof AuthenticatedAcoesRoute
+  AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
+  AuthenticatedCamerasRoute: typeof AuthenticatedCamerasRoute
+  AuthenticatedOcorrenciasRoute: typeof AuthenticatedOcorrenciasRoute
+  AuthenticatedSetoresRoute: typeof AuthenticatedSetoresRoute
+  AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAcoesRoute: AuthenticatedAcoesRoute,
+  AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
+  AuthenticatedCamerasRoute: AuthenticatedCamerasRoute,
+  AuthenticatedOcorrenciasRoute: AuthenticatedOcorrenciasRoute,
+  AuthenticatedSetoresRoute: AuthenticatedSetoresRoute,
+  AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AcoesRoute: AcoesRoute,
-  AlertasRoute: AlertasRoute,
-  CamerasRoute: CamerasRoute,
-  OcorrenciasRoute: OcorrenciasRoute,
-  SetoresRoute: SetoresRoute,
-  UsuariosRoute: UsuariosRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
