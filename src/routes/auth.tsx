@@ -3,6 +3,9 @@ import { useState, type FormEvent } from "react";
 import { ShieldCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { Button } from "@/components/ui/button";
+import { createInitialAdministrator } from "@/lib/admin-setup.functions";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -11,6 +14,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Acesso ao Safety Vision com e-mail e senha." },
       { property: "og:title", content: "Entrar | Safety Vision" },
       { property: "og:description", content: "Acesso ao sistema de prevenção de acidentes." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
@@ -21,15 +26,19 @@ const inputCls =
 
 function AuthPage() {
   const navigate = useNavigate();
+  const createAdmin = useServerFn(createInitialAdministrator);
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmSent, setConfirmSent] = useState(false);
+  const [setupCode, setSetupCode] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    setErrorMessage("");
     setBusy(true);
     try {
       if (mode === "login") {
@@ -37,6 +46,16 @@ function AuthPage() {
         if (error) throw error;
         navigate({ to: "/" });
       } else {
+        if (setupCode) {
+          const result = await createAdmin({ data: { nome, email, password: senha, setupCode } });
+          if (!result.ok) { setErrorMessage(result.message); return; }
+          setSetupCode("");
+          const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha });
+          if (error) { setMode("login"); setErrorMessage("Conta criada. Entre com seu e-mail e senha."); return; }
+          toast.success(result.message);
+          await navigate({ to: "/" });
+          return;
+        }
         const { data, error } = await supabase.auth.signUp({
           email,
           password: senha,
@@ -50,8 +69,8 @@ function AuthPage() {
         }
       }
     } catch (err) {
-      console.error(err);
-      toast.error(mode === "login" ? "E-mail ou senha inválidos." : "Não foi possível criar a conta.");
+      const code = err && typeof err === "object" && "code" in err ? String(err.code) : "";
+      setErrorMessage(code === "email_not_confirmed" ? "Confirme seu e-mail antes de entrar." : code === "user_already_exists" ? "Este e-mail já está cadastrado. Entre com sua senha." : mode === "login" ? "Não foi possível entrar. Confira seu e-mail e senha." : "Não foi possível criar a conta. Verifique a conexão e a segurança da senha.");
     } finally {
       setBusy(false);
     }
@@ -73,7 +92,7 @@ function AuthPage() {
               Enviamos um link de confirmação para <strong>{email}</strong>. Depois de confirmar,
               volte aqui para entrar.
             </p>
-            <button
+            <Button variant="link"
               onClick={() => {
                 setConfirmSent(false);
                 setMode("login");
@@ -81,7 +100,7 @@ function AuthPage() {
               className="mt-4 text-sm text-primary hover:underline"
             >
               Voltar para o login
-            </button>
+            </Button>
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-4 rounded-lg border border-border bg-card p-6">
@@ -115,19 +134,26 @@ function AuthPage() {
                 required
               />
             </label>
-            <button
+            {mode === "signup" && (
+              <label className="block space-y-1 text-sm">
+                <span className="font-medium">Código de configuração do Administrador (opcional)</span>
+                <input type="password" autoComplete="off" className={inputCls} value={setupCode} onChange={(e) => setSetupCode(e.target.value)} maxLength={512} />
+              </label>
+            )}
+            {errorMessage && <p role="alert" className="text-sm text-destructive">{errorMessage}</p>}
+            <Button
               disabled={busy}
               className="w-full rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
             >
               {busy ? "Aguarde..." : mode === "login" ? "Entrar" : "Criar conta"}
-            </button>
-            <button
+            </Button>
+            <Button variant="link"
               type="button"
-              onClick={() => setMode(mode === "login" ? "signup" : "login")}
+              onClick={() => { setMode(mode === "login" ? "signup" : "login"); setErrorMessage(""); }}
               className="w-full text-center text-sm text-primary hover:underline"
             >
               {mode === "login" ? "Não tem conta? Cadastre-se" : "Já tem conta? Entrar"}
-            </button>
+            </Button>
           </form>
         )}
       </div>

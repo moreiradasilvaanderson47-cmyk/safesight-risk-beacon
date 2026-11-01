@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/usuarios")({
   component: () => (
     <CrudPage
       title="Gerenciamento de usuários"
-      subtitle="Perfis: Administrador, Safety e Supervisor (login ainda não ativo)"
+      subtitle="Perfis: Administrador, Safety e Supervisor"
       collection="usuarios"
       itemLabel="usuário"
       fields={[

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/setores")({
         fields={[
           { name: "nome", label: "Nome do setor", required: true },
           { name: "local", label: "Localização" },
-          { name: "supervisor", label: "Supervisor responsável" },
+          { name: "supervisor_nome", label: "Supervisor responsável" },
           { name: "status", label: "Status", type: "select", options: ["Ativo", "Inativo"], required: true, filter: true },
         ]}
       />
