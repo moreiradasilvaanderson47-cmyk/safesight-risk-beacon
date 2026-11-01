@@ -29,6 +29,13 @@
       "when": 1793574382752,
       "tag": "0003_secure_initial_administrator",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793574517906,
+      "tag": "0004_finalize_admin_claim_after_auth_creation",
+      "breakpoints": true
     }
   ]
 }

@@ -390,6 +390,10 @@ export type Database = {
     }
     Functions: {
       can_manage: { Args: { _user_id: string }; Returns: boolean }
+      complete_admin_setup: {
+        Args: { _claim: string; _user_id: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
