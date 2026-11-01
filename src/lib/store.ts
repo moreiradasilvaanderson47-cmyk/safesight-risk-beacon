@@ -137,23 +137,15 @@ export const repo = {
 
   async update(k: CollectionKey, id: string, values: Record<string, string>) {
     if (k === "usuarios") {
-      const { perfil, ...rest } = values;
-      const { error } = await supabase.from("profiles").update(clean(rest, true) as never).eq("id", id);
+      const role = values["perfil"] ? PERFIL_TO_ROLE[values["perfil"]] : undefined;
+      if (!role) { toast.error("Selecione um perfil de acesso válido."); return false; }
+      const { error } = await supabase.rpc("update_managed_user", {
+        _id: id, _nome: values["nome"] ?? "", _status: values["status"] ?? "", _role: role,
+      });
       if (error) {
         console.error(error);
         toast.error("Não foi possível atualizar o usuário.");
         return false;
-      }
-      const role = perfil ? PERFIL_TO_ROLE[perfil] : undefined;
-      if (role) {
-        const { error: roleError } = await supabase
-          .from("user_roles")
-          .upsert({ user_id: id, role }, { onConflict: "user_id,role" });
-        if (roleError) {
-          console.error(roleError);
-          toast.error("Perfil de acesso não alterado. Apenas Administradores podem mudar perfis.");
-          return false;
-        }
       }
       await load("usuarios");
       toast.success("Usuário atualizado.");

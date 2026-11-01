@@ -15,3 +15,4 @@
 - Initial administrator signup uses a private setup code and server-configured email, a service-role-only atomic reservation, and an Auth trigger reading app_metadata; public signup cannot claim privileges.
 - Ordinary email signup retains hosted confirmation settings; the authorized initial setup alone creates a confirmed account without changing global security settings.
 - User management is Administrator-only: the route and navigation consult a bearer-authenticated server role query, and RLS remains authoritative for every write.
+- User role changes use an atomic database function that validates Administrator access and replaces prior roles; email credentials are not modified through profile editing.
