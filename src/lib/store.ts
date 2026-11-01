@@ -43,6 +43,7 @@ const cache: Record<string, Row[]> = {};
 const loading = new Set<string>();
 const listeners = new Set<() => void>();
 const EMPTY: Row[] = [];
+let generation = 0;
 const emit = () => listeners.forEach((l) => l());
 
 function toRow(r: Record<string, unknown>): Row {
@@ -65,6 +66,7 @@ function clean(values: Record<string, string>, keepEmpty: boolean) {
 
 async function load(k: CollectionKey) {
   if (loading.has(k)) return;
+  const currentGeneration = generation;
   loading.add(k);
   try {
     if (k === "usuarios") {
@@ -74,6 +76,7 @@ async function load(k: CollectionKey) {
       ]);
       if (e1) throw e1;
       if (e2) throw e2;
+      if (currentGeneration !== generation) return;
       const roleByUser = new Map((roles ?? []).map((r) => [r.user_id, r.role]));
       cache["usuarios"] = (profiles ?? []).map((p) => ({
         ...toRow(p as Record<string, unknown>),
@@ -85,6 +88,7 @@ async function load(k: CollectionKey) {
         .select("*")
         .order("created_at", { ascending: false });
       if (error) throw error;
+      if (currentGeneration !== generation) return;
       cache[k] = (data ?? []).map((r) => toRow(r as Record<string, unknown>));
     }
     emit();
@@ -92,8 +96,15 @@ async function load(k: CollectionKey) {
     console.error(err);
     toast.error("Não foi possível carregar os dados. Verifique seu login e tente novamente.");
   } finally {
-    loading.delete(k);
+    if (currentGeneration === generation) loading.delete(k);
   }
+}
+
+export function clearStore() {
+  generation++;
+  for (const key of Object.keys(cache)) delete cache[key];
+  loading.clear();
+  emit();
 }
 
 export function reloadAll() {
@@ -106,7 +117,7 @@ export const repo = {
   async add(k: CollectionKey, values: Record<string, string>) {
     if (k === "usuarios") {
       toast.info("Usuários são criados pela tela de cadastro (login). Aqui você edita nome, perfil e status.");
-      return;
+      return false;
     }
     const { data, error } = await supabase
       .from(TABLES[k] as never)
@@ -116,48 +127,43 @@ export const repo = {
     if (error) {
       console.error(error);
       toast.error("Não foi possível salvar. Verifique se seu perfil permite esta ação.");
-      return;
+      return false;
     }
     cache[k] = [toRow(data as Record<string, unknown>), ...(cache[k] ?? [])];
     emit();
     toast.success("Registro salvo.");
+    return true;
   },
 
   async update(k: CollectionKey, id: string, values: Record<string, string>) {
     if (k === "usuarios") {
-      const { perfil, ...rest } = values;
-      const { error } = await supabase.from("profiles").update(clean(rest, true) as never).eq("id", id);
+      const role = values["perfil"] ? PERFIL_TO_ROLE[values["perfil"]] : undefined;
+      if (!role) { toast.error("Selecione um perfil de acesso válido."); return false; }
+      const { error } = await supabase.rpc("update_managed_user", {
+        _id: id, _nome: values["nome"] ?? "", _status: values["status"] ?? "", _role: role,
+      });
       if (error) {
         console.error(error);
         toast.error("Não foi possível atualizar o usuário.");
-        return;
-      }
-      const role = perfil ? PERFIL_TO_ROLE[perfil] : undefined;
-      if (role) {
-        const { error: roleError } = await supabase
-          .from("user_roles")
-          .upsert({ user_id: id, role }, { onConflict: "user_id,role" });
-        if (roleError) {
-          console.error(roleError);
-          toast.error("Perfil de acesso não alterado. Apenas Administradores podem mudar perfis.");
-        }
+        return false;
       }
       await load("usuarios");
       toast.success("Usuário atualizado.");
-      return;
+      return true;
     }
     const { error } = await supabase
       .from(TABLES[k] as never)
       .update(clean(values, true) as never)
-      .eq("id", id);
+      .eq("id", id).select().single();
     if (error) {
       console.error(error);
       toast.error("Não foi possível salvar. Verifique se seu perfil permite esta ação.");
-      return;
+      return false;
     }
     cache[k] = (cache[k] ?? []).map((r) => (r.id === id ? { ...r, ...values } : r));
     emit();
     toast.success("Registro atualizado.");
+    return true;
   },
 
   async remove(k: CollectionKey, id: string) {

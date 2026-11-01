@@ -1,0 +1,10 @@
+CREATE TABLE public.admin_setup (id boolean PRIMARY KEY DEFAULT true CHECK (id), claim_token uuid NOT NULL DEFAULT gen_random_uuid(), user_id uuid REFERENCES public.profiles(id), created_at timestamptz NOT NULL DEFAULT now());
+REVOKE ALL ON public.admin_setup FROM anon, authenticated;
+GRANT ALL ON public.admin_setup TO service_role;
+ALTER TABLE public.admin_setup ENABLE ROW LEVEL SECURITY;
+CREATE OR REPLACE FUNCTION public.reserve_admin_setup() RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ DECLARE claim uuid; BEGIN IF EXISTS (SELECT 1 FROM public.user_roles WHERE role = 'administrador') THEN RETURN NULL; END IF; INSERT INTO public.admin_setup(id) VALUES(true) ON CONFLICT DO NOTHING RETURNING claim_token INTO claim; RETURN claim; END; $$;
+REVOKE ALL ON FUNCTION public.reserve_admin_setup() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.reserve_admin_setup() TO service_role;
+CREATE OR REPLACE FUNCTION public.handle_new_user() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.profiles(id, nome, email) VALUES(NEW.id, COALESCE(NEW.raw_user_meta_data->>'nome',''), COALESCE(NEW.email,'')); IF EXISTS (SELECT 1 FROM public.admin_setup WHERE id = true AND user_id IS NULL AND claim_token::text = NEW.raw_app_meta_data->>'safety_setup_claim') THEN UPDATE public.admin_setup SET user_id = NEW.id WHERE id = true AND user_id IS NULL AND claim_token::text = NEW.raw_app_meta_data->>'safety_setup_claim'; IF FOUND THEN INSERT INTO public.user_roles(user_id, role) VALUES(NEW.id, 'administrador'); END IF; END IF; RETURN NEW; END; $$;
+REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.handle_new_user() TO service_role;

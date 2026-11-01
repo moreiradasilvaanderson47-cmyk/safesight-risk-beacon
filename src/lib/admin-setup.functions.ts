@@ -12,7 +12,7 @@ export const createInitialAdministrator = createServerFn({ method: "POST" })
     const { data: claim, error: claimError } = await supabaseAdmin.rpc("reserve_admin_setup");
     if (claimError) return { ok: false, message: "Configuração inicial indisponível. Tente novamente mais tarde." };
     if (!claim) return { ok: false, message: "A configuração inicial já foi utilizada. Entre com sua conta existente." };
-    const { error } = await supabaseAdmin.auth.admin.createUser({
+    const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
       email: data.email, password: data.password, email_confirm: true,
       user_metadata: { nome: data.nome }, app_metadata: { safety_setup_claim: claim },
     });
@@ -20,6 +20,13 @@ export const createInitialAdministrator = createServerFn({ method: "POST" })
       // Release only this unsuccessful reservation; never delete a claimed setup.
       await supabaseAdmin.from("admin_setup").delete().eq("claim_token", claim).is("user_id", null);
       return { ok: false, message: error.code === "email_exists" ? "Este e-mail já possui uma conta. Entre com sua senha." : "Não foi possível criar a conta. Confira os dados e a segurança da senha." };
+    }
+    if (!created.user) return { ok: false, message: "Não foi possível concluir o cadastro." };
+    const { data: completed, error: completionError } = await supabaseAdmin.rpc("complete_admin_setup", { _claim: claim, _user_id: created.user.id });
+    if (completionError || !completed) {
+      await supabaseAdmin.auth.admin.deleteUser(created.user.id);
+      await supabaseAdmin.from("admin_setup").delete().eq("claim_token", claim).is("user_id", null);
+      return { ok: false, message: "Não foi possível liberar o acesso de Administrador. Tente novamente." };
     }
     return { ok: true, message: "Conta de Administrador criada." };
   });
