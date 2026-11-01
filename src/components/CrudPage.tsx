@@ -1,6 +1,8 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { repo, useCollection, type CollectionKey, type Row } from "@/lib/store";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 export type Field = {
   name: string;
@@ -39,6 +41,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
   const rows = useCollection(collection);
   const [editing, setEditing] = useState<Row | null>(null);
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [q, setQ] = useState("");
   const [filters, setFilters] = useState<Record<string, string>>({});
   const filterFields = fields.filter((f) => f.filter && f.options);
@@ -54,13 +57,15 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
     [rows, q, filters, fields],
   );
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const values = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (editing) repo.update(collection, editing.id, values);
-    else repo.add(collection, values);
-    setOpen(false);
-    setEditing(null);
+    setSaving(true);
+    try {
+      const saved = editing ? await repo.update(collection, editing.id, values) : await repo.add(collection, values);
+      if (saved) { setOpen(false); setEditing(null); }
+    } catch { toast.error("Não foi possível salvar. Tente novamente."); }
+    finally { setSaving(false); }
   }
 
   return (
@@ -93,7 +98,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
             onChange={(e) => setFilters({ ...filters, [f.name]: e.target.value })}
           >
             <option value="">{f.label}: todos</option>
-            {f.options!.map((o) => (
+            {f.options?.map((o) => (
               <option key={o}>{o}</option>
             ))}
           </select>
@@ -134,7 +139,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
             {visible.map((r) => (
               <div key={r.id} className="rounded-lg border border-border bg-card p-4">
                 <div className="mb-2 flex justify-between gap-2">
-                  <strong>{r[fields[0]!.name]}</strong>
+                  <strong>{fields[0] ? r[fields[0].name] : ""}</strong>
                   <RowActions r={r} />
                 </div>
                 <dl className="grid grid-cols-2 gap-2 text-xs">
@@ -168,7 +173,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
                 {f.type === "select" ? (
                   <select name={f.name} required={f.required} defaultValue={editing?.[f.name] ?? ""} className={inputCls}>
                     <option value="" disabled>Selecione</option>
-                    {f.options!.map((o) => <option key={o}>{o}</option>)}
+                    {f.options?.map((o) => <option key={o}>{o}</option>)}
                   </select>
                 ) : f.type === "textarea" ? (
                   <textarea name={f.name} required={f.required} defaultValue={editing?.[f.name]} rows={3} className={inputCls} />
@@ -179,7 +184,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
             ))}
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setOpen(false)} className="rounded-md border border-input px-4 py-2 text-sm">Cancelar</button>
-              <button className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Salvar</button>
+              <Button disabled={saving}>{saving ? "Salvando..." : "Salvar"}</Button>
             </div>
           </form>
         </div>
