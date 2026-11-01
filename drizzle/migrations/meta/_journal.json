@@ -36,6 +36,13 @@
       "when": 1793574517906,
       "tag": "0004_finalize_admin_claim_after_auth_creation",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793574587243,
+      "tag": "0005_atomic_user_administration",
+      "breakpoints": true
     }
   ]
 }

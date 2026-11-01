@@ -402,6 +402,15 @@ export type Database = {
         Returns: boolean
       }
       reserve_admin_setup: { Args: never; Returns: string }
+      update_managed_user: {
+        Args: {
+          _id: string
+          _nome: string
+          _role: Database["public"]["Enums"]["app_role"]
+          _status: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "administrador" | "safety" | "supervisor"
