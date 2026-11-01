@@ -81,6 +81,35 @@ export type Database = {
           },
         ]
       }
+      admin_setup: {
+        Row: {
+          claim_token: string
+          created_at: string
+          id: boolean
+          user_id: string | null
+        }
+        Insert: {
+          claim_token?: string
+          created_at?: string
+          id?: boolean
+          user_id?: string | null
+        }
+        Update: {
+          claim_token?: string
+          created_at?: string
+          id?: boolean
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_setup_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       alertas: {
         Row: {
           camera_id: string | null
@@ -368,6 +397,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      reserve_admin_setup: { Args: never; Returns: string }
     }
     Enums: {
       app_role: "administrador" | "safety" | "supervisor"
