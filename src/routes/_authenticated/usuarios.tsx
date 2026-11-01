@@ -1,8 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { getAdministrationAccess } from "@/lib/permissions.functions";
 import { CrudPage } from "@/components/CrudPage";
 import { PERFIS } from "@/lib/options";
 
 export const Route = createFileRoute("/_authenticated/usuarios")({
+  beforeLoad: async () => {
+    if (!(await getAdministrationAccess())) throw redirect({ to: "/" });
+  },
   head: () => ({
     meta: [
       { title: "Usuários | Safety Vision" },

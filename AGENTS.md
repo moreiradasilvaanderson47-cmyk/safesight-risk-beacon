@@ -14,3 +14,4 @@
 - Roles (administrador/safety/supervisor) live only in `public.user_roles`, checked via `has_role`/`can_manage` in RLS; never store roles on profiles (prevents privilege escalation).
 - Initial administrator signup uses a private setup code and server-configured email, a service-role-only atomic reservation, and an Auth trigger reading app_metadata; public signup cannot claim privileges.
 - Ordinary email signup retains hosted confirmation settings; the authorized initial setup alone creates a confirmed account without changing global security settings.
+- User management is Administrator-only: the route and navigation consult a bearer-authenticated server role query, and RLS remains authoritative for every write.

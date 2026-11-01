@@ -3,6 +3,9 @@ import { useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Bell, Building2, Camera, ClipboardCheck, History, LayoutDashboard, LogOut, Menu, ShieldCheck, Users, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getAdministrationAccess } from "@/lib/permissions.functions";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -18,6 +21,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const checkAdministration = useServerFn(getAdministrationAccess);
+  const { data: isAdmin } = useQuery({ queryKey: ["administration-access"], queryFn: () => checkAdministration() });
 
   async function handleSignOut() {
     await queryClient.cancelQueries();
@@ -28,7 +33,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const nav = (
     <nav className="space-y-1">
-      {NAV.map(({ to, label, icon: Icon }) => (
+      {NAV.filter((item) => item.to !== "/usuarios" || isAdmin === true).map(({ to, label, icon: Icon }) => (
         <Link
           key={to}
           to={to}
