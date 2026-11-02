@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DoisFatoresRouteImport } from './routes/dois-fatores'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAcoesRouteImport } from './routes/_authenticated/acoes'
 import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
@@ -26,6 +27,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoisFatoresRoute = DoisFatoresRouteImport.update({
+  id: '/dois-fatores',
+  path: '/dois-fatores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -68,6 +74,7 @@ const AuthenticatedUsuariosRoute = AuthenticatedUsuariosRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
+  '/dois-fatores': typeof DoisFatoresRoute
   '/acoes': typeof AuthenticatedAcoesRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/cameras': typeof AuthenticatedCamerasRoute
@@ -77,6 +84,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
+  '/dois-fatores': typeof DoisFatoresRoute
   '/acoes': typeof AuthenticatedAcoesRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/cameras': typeof AuthenticatedCamerasRoute
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/dois-fatores': typeof DoisFatoresRoute
   '/_authenticated/acoes': typeof AuthenticatedAcoesRoute
   '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
   '/_authenticated/cameras': typeof AuthenticatedCamerasRoute
@@ -102,6 +111,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/dois-fatores'
     | '/acoes'
     | '/alertas'
     | '/cameras'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
+    | '/dois-fatores'
     | '/acoes'
     | '/alertas'
     | '/cameras'
@@ -122,6 +133,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_authenticated'
     | '/auth'
+    | '/dois-fatores'
     | '/_authenticated/acoes'
     | '/_authenticated/alertas'
     | '/_authenticated/cameras'
@@ -134,6 +146,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DoisFatoresRoute: typeof DoisFatoresRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,6 +163,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dois-fatores': {
+      id: '/dois-fatores'
+      path: '/dois-fatores'
+      fullPath: '/dois-fatores'
+      preLoaderRoute: typeof DoisFatoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/': {
@@ -230,6 +250,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DoisFatoresRoute: DoisFatoresRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
