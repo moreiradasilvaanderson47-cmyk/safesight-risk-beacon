@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { confirmSensitiveAction } from "@/lib/mfa";
 
 /**
  * Camada de dados conectada ao banco (Lovable Cloud).
@@ -139,6 +140,7 @@ export const repo = {
     if (k === "usuarios") {
       const role = values["perfil"] ? PERFIL_TO_ROLE[values["perfil"]] : undefined;
       if (!role) { toast.error("Selecione um perfil de acesso válido."); return false; }
+      if (!(await confirmSensitiveAction())) { toast.info("Alteração cancelada: verificação não confirmada."); return false; }
       const { error } = await supabase.rpc("update_managed_user", {
         _id: id, _nome: values["nome"] ?? "", _status: values["status"] ?? "", _role: role,
       });
@@ -171,7 +173,12 @@ export const repo = {
       toast.info("Contas de usuário não são excluídas por aqui. Altere o status para Inativo.");
       return;
     }
-    const { error } = await supabase.from(TABLES[k] as never).delete().eq("id", id);
+    if (!(await confirmSensitiveAction())) { toast.info("Exclusão cancelada: verificação não confirmada."); return; }
+    const { data: deleted, error } = await supabase.from(TABLES[k] as never).delete().eq("id", id).select("id");
+    if (!error && (deleted ?? []).length === 0) {
+      toast.error("Exclusão não permitida. Confirme a verificação em duas etapas ou seu perfil de acesso.");
+      return;
+    }
     if (error) {
       console.error(error);
       toast.error("Não foi possível excluir. Verifique se seu perfil permite esta ação.");
