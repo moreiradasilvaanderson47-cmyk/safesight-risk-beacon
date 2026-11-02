@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getAdministrationAccess } from "@/lib/permissions.functions";
+import { StepUpDialog } from "@/components/StepUpDialog";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -82,6 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
       <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+      <StepUpDialog />
     </div>
   );
 }
