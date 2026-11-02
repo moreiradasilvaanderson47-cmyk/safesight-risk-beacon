@@ -401,6 +401,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      recent_mfa: { Args: { _window_seconds?: number }; Returns: boolean }
       reserve_admin_setup: { Args: never; Returns: string }
       update_managed_user: {
         Args: {
