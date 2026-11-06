@@ -17,3 +17,4 @@
 - User management is Administrator-only: the route and navigation consult a bearer-authenticated server role query, and RLS remains authoritative for every write.
 - User role changes use an atomic database function that validates Administrator access and replaces prior roles; email credentials are not modified through profile editing.
 - Administrator accounts require TOTP 2FA: the _authenticated gate redirects admins below aal2 to /dois-fatores, and RLS restrictive policies require aal2 for admin writes; sensitive actions (deletes, user role changes) require a fresh TOTP check enforced in the database via `recent_mfa()`.
+- 2FA recovery codes are stored only as per-user SHA-256 hashes in a service-role-only table; redeeming one removes the user's TOTP factors so they must re-enroll.
