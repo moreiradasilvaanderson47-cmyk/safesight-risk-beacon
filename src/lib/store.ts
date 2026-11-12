@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { confirmSensitiveAction } from "@/lib/mfa";
+export { getExternalAlerts } from "@/lib/external-alerts.functions";
 
 /**
  * Camada de dados conectada ao banco (Lovable Cloud).

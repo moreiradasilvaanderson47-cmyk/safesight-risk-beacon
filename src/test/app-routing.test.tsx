@@ -14,4 +14,9 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("keeps the Dashboard public while user administration stays protected", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/").map((match) => match.routeId)).not.toContain("/_authenticated");
+    expect(router.matchRoutes("/usuarios").map((match) => match.routeId)).toContain("/_authenticated");
+  });
 });

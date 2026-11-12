@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getAdministrationAccess } from "@/lib/permissions.functions";
 import { StepUpDialog } from "@/components/StepUpDialog";
+import { Button } from "@/components/ui/button";
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -18,12 +19,12 @@ const NAV = [
   { to: "/usuarios", label: "Usuários", icon: Users },
 ] as const;
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, publicView = false }: { children: ReactNode; publicView?: boolean }) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const checkAdministration = useServerFn(getAdministrationAccess);
-  const { data: isAdmin } = useQuery({ queryKey: ["administration-access"], queryFn: () => checkAdministration() });
+  const { data: isAdmin } = useQuery({ queryKey: ["administration-access"], queryFn: () => checkAdministration(), enabled: !publicView });
 
   async function handleSignOut() {
     await queryClient.cancelQueries();
@@ -54,7 +55,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <span className="font-display text-lg font-bold text-sidebar-foreground">Safety Vision</span>
     </div>
   );
-  const signOutBtn = (
+  const signOutBtn = publicView ? (
+    <Button asChild variant="ghost" className="justify-start text-sidebar-foreground"><Link to="/auth"><LogOut className="h-4 w-4" />Entrar</Link></Button>
+  ) : (
     <button
       onClick={handleSignOut}
       className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent"
@@ -83,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
       <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
-      <StepUpDialog />
+      {!publicView && <StepUpDialog />}
     </div>
   );
 }

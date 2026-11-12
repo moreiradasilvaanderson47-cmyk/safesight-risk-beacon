@@ -18,3 +18,5 @@
 - User role changes use an atomic database function that validates Administrator access and replaces prior roles; email credentials are not modified through profile editing.
 - Administrator accounts require TOTP 2FA: the _authenticated gate redirects admins below aal2 to /dois-fatores, and RLS restrictive policies require aal2 for admin writes; sensitive actions (deletes, user role changes) require a fresh TOTP check enforced in the database via `recent_mfa()`.
 - 2FA recovery codes are stored only as per-user SHA-256 hashes in a service-role-only table; redeeming one removes the user's TOTP factors so they must re-enroll.
+- The public dashboard reads only projected external alert columns through the store data boundary; the existing Cloud client, protected routes and MFA remain unchanged to isolate read-only external data from account administration.
+- External dashboard reads use paginated fetches and a scoped browser Realtime subscription with periodic reconciliation; never copy Cloud auth tokens to the external project.
