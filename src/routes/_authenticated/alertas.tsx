@@ -9,6 +9,8 @@ export const Route = createFileRoute("/_authenticated/alertas")({
       { name: "description", content: "Alertas de segurança por categoria, setor, prioridade e status." },
       { property: "og:title", content: "Central de alertas | Safety Vision" },
       { property: "og:description", content: "Gerencie alertas de segurança do trabalho." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (
