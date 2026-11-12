@@ -110,6 +110,51 @@ export type Database = {
           },
         ]
       }
+      alerta_funcionarios: {
+        Row: {
+          alerta_externo_id: string
+          area_risco: string
+          created_at: string
+          created_by: string | null
+          funcionario_id: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          alerta_externo_id: string
+          area_risco: string
+          created_at?: string
+          created_by?: string | null
+          funcionario_id: string
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          alerta_externo_id?: string
+          area_risco?: string
+          created_at?: string
+          created_by?: string | null
+          funcionario_id?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alerta_funcionarios_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "alerta_funcionarios_funcionario_id_fkey"
+            columns: ["funcionario_id"]
+            isOneToOne: false
+            referencedRelation: "funcionarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       alertas: {
         Row: {
           camera_id: string | null
@@ -210,6 +255,79 @@ export type Database = {
             columns: ["setor_id"]
             isOneToOne: false
             referencedRelation: "setores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      company_settings: {
+        Row: {
+          company_name: string
+          id: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          company_name?: string
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          company_name?: string
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "company_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      funcionarios: {
+        Row: {
+          codigo: string
+          created_at: string
+          created_by: string | null
+          foto_path: string | null
+          id: string
+          nome_completo: string
+          setor: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          codigo: string
+          created_at?: string
+          created_by?: string | null
+          foto_path?: string | null
+          id?: string
+          nome_completo: string
+          setor?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          codigo?: string
+          created_at?: string
+          created_by?: string | null
+          foto_path?: string | null
+          id?: string
+          nome_completo?: string
+          setor?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "funcionarios_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
