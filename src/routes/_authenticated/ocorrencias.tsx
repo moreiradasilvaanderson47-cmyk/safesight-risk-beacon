@@ -9,6 +9,8 @@ export const Route = createFileRoute("/_authenticated/ocorrencias")({
       { name: "description", content: "Histórico de ocorrências e incidentes de segurança." },
       { property: "og:title", content: "Histórico de ocorrências | Safety Vision" },
       { property: "og:description", content: "Consulte e registre ocorrências." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

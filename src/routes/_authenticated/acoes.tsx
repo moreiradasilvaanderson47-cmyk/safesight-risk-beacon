@@ -8,6 +8,8 @@ export const Route = createFileRoute("/_authenticated/acoes")({
       { name: "description", content: "Plano de ações corretivas e preventivas de segurança." },
       { property: "og:title", content: "Ações corretivas e preventivas | Safety Vision" },
       { property: "og:description", content: "Acompanhe responsáveis, prazos e status." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

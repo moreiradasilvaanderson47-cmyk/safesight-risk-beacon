@@ -38,10 +38,13 @@ function Dashboard() {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     });
     const channel = client.channel(`dashboard-alertas-${crypto.randomUUID()}`)
+      .on("system", {}, (payload) => {
+        if (payload.extension === "postgres_changes") setLive(payload.status === "ok");
+      })
       .on("postgres_changes", { event: "*", schema: "public", table: "alertas" }, () => {
         void queryClient.invalidateQueries({ queryKey: alertsQuery.queryKey });
       })
-      .subscribe((status) => setLive(status === "SUBSCRIBED"));
+      .subscribe((status) => { if (status !== "SUBSCRIBED") setLive(false); });
     return () => { void client.removeChannel(channel); };
   }, [queryClient]);
 

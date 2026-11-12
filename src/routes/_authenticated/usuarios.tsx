@@ -13,6 +13,8 @@ export const Route = createFileRoute("/_authenticated/usuarios")({
       { name: "description", content: "Gerenciamento de usuários com perfis Administrador, Safety e Supervisor." },
       { property: "og:title", content: "Usuários | Safety Vision" },
       { property: "og:description", content: "Gerencie usuários e perfis de acesso." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

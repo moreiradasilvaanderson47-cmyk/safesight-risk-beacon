@@ -8,6 +8,8 @@ export const Route = createFileRoute("/_authenticated/cameras")({
       { name: "description", content: "Cadastro das câmeras de segurança por setor." },
       { property: "og:title", content: "Câmeras de segurança | Safety Vision" },
       { property: "og:description", content: "Cadastre câmeras para futura análise por IA." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

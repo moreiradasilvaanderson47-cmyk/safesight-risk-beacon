@@ -8,6 +8,8 @@ export const Route = createFileRoute("/_authenticated/setores")({
       { name: "description", content: "Cadastro de setores da empresa e seus supervisores." },
       { property: "og:title", content: "Setores e supervisores | Safety Vision" },
       { property: "og:description", content: "Cadastre setores e supervisores responsáveis." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (
