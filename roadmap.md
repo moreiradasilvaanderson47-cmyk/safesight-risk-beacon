@@ -1,10 +1,11 @@
-# Cadastro Safety Vision
-- [x] Diagnosticar cadastro e conferir permissões de leitura/gravação.
-- [x] Finalizar cadastro inicial sem confirmação e Administrador seguro com código privado.
-- [x] Testar cadastro protegido, permissões e gravação/leitura reais com contas temporárias removidas.
-- [x] Bloquear e testar páginas e ações administrativas para contas sem Administrador.- [x] 2FA obrigatório para Administrador e nova verificação em exclusões e alterações de usuários.
-- [x] Corrigir falha de login (conta antiga sem confirmação bloqueava o cadastro do Administrador).
-- [x] Códigos de recuperação de uso único para 2FA.
-- [x] Conectar somente o Dashboard público aos alertas externos, preservar acessos protegidos e remover a seção de IA.
-- [x] Testar leitura real, contadores, acesso público e assinatura de atualizações externas (projeto externo rejeita postgres_changes; atualização periódica ativa).
+# Safety Vision
+- [x] Cadastro inicial sem confirmação e Administrador seguro com código privado.
+- [x] Permissões administrativas, 2FA e códigos de recuperação.
+- [x] Dashboard público conectado aos alertas externos com atualização periódica.
+- [ ] Criar capa pública com empresa editável e mover o painel para `/dashboard`.
+- [ ] Adicionar configurações da empresa e acesso corporativo sem segunda senha.
+- [ ] Adicionar guia rápido de câmeras, alertas e níveis de risco.
+- [ ] Cadastrar funcionários com fotos privadas e associá-los manualmente aos alertas.
+- [ ] Exibir ficha do funcionário e área real somente no acesso corporativo.
+- [ ] Testar rotas, regras, cadastro, associação, privacidade e fluxos principais.
 - [ ] Atualizações instantâneas: depende de habilitar Realtime para public.alertas no projeto externo; a chave pública não permite alterar essa configuração.
