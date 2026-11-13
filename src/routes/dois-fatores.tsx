@@ -55,7 +55,7 @@ function TwoFactorPage() {
     e.preventDefault();
     setBusy(true); setError("");
     try {
-      if (mode === "codes") { await navigate({ to: "/" }); return; }
+      if (mode === "codes") { await navigate({ to: "/dashboard" }); return; }
       if (mode === "recover") {
         const { ok } = await redeem({ data: { code } });
         if (!ok) throw new Error();
@@ -70,7 +70,7 @@ function TwoFactorPage() {
       } else await verifyTotp(code);
       const { codes: fresh } = await issueCodes({ data: { onlyIfNone: true } });
       if (fresh) { setCodes(fresh); setMode("codes"); return; }
-      await navigate({ to: "/" });
+      await navigate({ to: "/dashboard" });
     } catch { setError(mode === "recover" ? "Código de recuperação inválido ou já utilizado." : "Código inválido ou expirado. Tente novamente."); }
     finally { setBusy(false); }
   }

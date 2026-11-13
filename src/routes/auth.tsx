@@ -44,7 +44,7 @@ function AuthPage() {
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
         if (error) throw error;
-        navigate({ to: "/" });
+        navigate({ to: "/dashboard" });
       } else {
         if (setupCode) {
           const result = await createAdmin({ data: { nome, email, password: senha, setupCode } });
@@ -53,7 +53,7 @@ function AuthPage() {
           const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha });
           if (error) { setMode("login"); setErrorMessage("Conta criada. Entre com seu e-mail e senha."); return; }
           toast.success(result.message);
-          await navigate({ to: "/" });
+          await navigate({ to: "/dashboard" });
           return;
         }
         const { data, error } = await supabase.auth.signUp({
@@ -65,7 +65,7 @@ function AuthPage() {
         if (!data.session) {
           setConfirmSent(true);
         } else {
-          navigate({ to: "/" });
+          navigate({ to: "/dashboard" });
         }
       }
     } catch (err) {

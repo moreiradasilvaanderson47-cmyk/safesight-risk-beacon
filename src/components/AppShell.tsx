@@ -10,7 +10,7 @@ import { StepUpDialog } from "@/components/StepUpDialog";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/alertas", label: "Central de alertas", icon: Bell },
   { to: "/setores", label: "Setores e supervisores", icon: Building2 },
   { to: "/cameras", label: "Câmeras", icon: Camera },
@@ -40,7 +40,7 @@ export function AppShell({ children, publicView = false }: { children: ReactNode
           key={to}
           to={to}
           onClick={() => setOpen(false)}
-          activeOptions={{ exact: to === "/" }}
+          activeOptions={{ exact: to === "/dashboard" }}
           className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent"
           activeProps={{ className: "bg-sidebar-accent !text-sidebar-foreground font-medium" }}
         >

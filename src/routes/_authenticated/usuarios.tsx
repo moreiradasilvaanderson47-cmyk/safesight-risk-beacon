@@ -5,7 +5,7 @@ import { PERFIS } from "@/lib/options";
 
 export const Route = createFileRoute("/_authenticated/usuarios")({
   beforeLoad: async () => {
-    if (!(await getAdministrationAccess())) throw redirect({ to: "/" });
+    if (!(await getAdministrationAccess())) throw redirect({ to: "/dashboard" });
   },
   head: () => ({
     meta: [

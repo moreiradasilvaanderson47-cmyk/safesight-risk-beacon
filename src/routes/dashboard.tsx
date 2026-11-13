@@ -16,7 +16,7 @@ const alertsQuery = queryOptions({
   staleTime: 10_000,
 });
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/dashboard")({
   loader: ({ context }) => context.queryClient.ensureQueryData(alertsQuery),
   head: () => ({ meta: [
     { title: "Dashboard público | Safety Vision" },
