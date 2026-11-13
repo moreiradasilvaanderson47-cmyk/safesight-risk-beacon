@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DEFAULT_COMPANY_NAME, readCompanyName, saveCompanyName } from "@/lib/store";
+import { DEFAULT_COMPANY_NAME, companyQuery, saveCompanyName } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -20,7 +20,6 @@ export const Route = createFileRoute("/")({
   component: Cover,
 });
 
-export const companyQuery = { queryKey: ["company-name"], queryFn: readCompanyName };
 
 function Cover() {
   const queryClient = useQueryClient();
@@ -59,7 +58,7 @@ function Cover() {
         {signedIn && <button aria-label="Editar nome da empresa" title="Editar nome da empresa" onClick={() => { setDraft(company); setEditing(true); }} className="text-sidebar-foreground/70 hover:text-sidebar-foreground"><Pencil className="h-4 w-4" /></button>}
       </div>}
 
-      <Button asChild size="lg" className="mt-10 w-full bg-alert text-alert-foreground hover:bg-alert/90">
+      <Button asChild size="lg" className="mt-10 w-full bg-alert text-sidebar hover:bg-alert/90">
         <Link to="/dashboard">Entrar <ArrowRight className="h-4 w-4" /></Link>
       </Button>
       <p className="mt-2 text-xs text-sidebar-foreground/60">Senha opcional: o Dashboard abre sem senha.</p>

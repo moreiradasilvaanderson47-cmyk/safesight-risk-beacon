@@ -83,3 +83,4 @@ export async function linkAlert(alertId: string, funcionarioId: string, area: st
     .upsert({ alerta_externo_id: alertId, funcionario_id: funcionarioId, area_risco, created_by: auth.user?.id ?? null, updated_at: new Date().toISOString() }, { onConflict: "alerta_externo_id" });
   if (error) throw new Error("Não foi possível vincular. Verifique seu perfil de acesso.");
 }
+export const companyQuery = { queryKey: ["company-name"], queryFn: readCompanyName };
