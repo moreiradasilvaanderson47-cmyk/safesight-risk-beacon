@@ -202,3 +202,4 @@ export function useCollection(k: CollectionKey) {
     () => EMPTY,
   );
 }
+export * from "@/lib/company";
