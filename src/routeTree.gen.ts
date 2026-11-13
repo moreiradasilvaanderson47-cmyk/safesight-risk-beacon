@@ -17,6 +17,7 @@ import { Route as DoisFatoresRouteImport } from './routes/dois-fatores'
 import { Route as AuthenticatedAcoesRouteImport } from './routes/_authenticated/acoes'
 import { Route as AuthenticatedAlertasRouteImport } from './routes/_authenticated/alertas'
 import { Route as AuthenticatedCamerasRouteImport } from './routes/_authenticated/cameras'
+import { Route as AuthenticatedFuncionariosRouteImport } from './routes/_authenticated/funcionarios'
 import { Route as AuthenticatedOcorrenciasRouteImport } from './routes/_authenticated/ocorrencias'
 import { Route as AuthenticatedSetoresRouteImport } from './routes/_authenticated/setores'
 import { Route as AuthenticatedUsuariosRouteImport } from './routes/_authenticated/usuarios'
@@ -60,6 +61,12 @@ const AuthenticatedCamerasRoute = AuthenticatedCamerasRouteImport.update({
   path: '/cameras',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedFuncionariosRoute =
+  AuthenticatedFuncionariosRouteImport.update({
+    id: '/funcionarios',
+    path: '/funcionarios',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedOcorrenciasRoute =
   AuthenticatedOcorrenciasRouteImport.update({
     id: '/ocorrencias',
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/acoes': typeof AuthenticatedAcoesRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/cameras': typeof AuthenticatedCamerasRoute
+  '/funcionarios': typeof AuthenticatedFuncionariosRoute
   '/ocorrencias': typeof AuthenticatedOcorrenciasRoute
   '/setores': typeof AuthenticatedSetoresRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
@@ -97,6 +105,7 @@ export interface FileRoutesByTo {
   '/acoes': typeof AuthenticatedAcoesRoute
   '/alertas': typeof AuthenticatedAlertasRoute
   '/cameras': typeof AuthenticatedCamerasRoute
+  '/funcionarios': typeof AuthenticatedFuncionariosRoute
   '/ocorrencias': typeof AuthenticatedOcorrenciasRoute
   '/setores': typeof AuthenticatedSetoresRoute
   '/usuarios': typeof AuthenticatedUsuariosRoute
@@ -111,6 +120,7 @@ export interface FileRoutesById {
   '/_authenticated/acoes': typeof AuthenticatedAcoesRoute
   '/_authenticated/alertas': typeof AuthenticatedAlertasRoute
   '/_authenticated/cameras': typeof AuthenticatedCamerasRoute
+  '/_authenticated/funcionarios': typeof AuthenticatedFuncionariosRoute
   '/_authenticated/ocorrencias': typeof AuthenticatedOcorrenciasRoute
   '/_authenticated/setores': typeof AuthenticatedSetoresRoute
   '/_authenticated/usuarios': typeof AuthenticatedUsuariosRoute
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/acoes'
     | '/alertas'
     | '/cameras'
+    | '/funcionarios'
     | '/ocorrencias'
     | '/setores'
     | '/usuarios'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/acoes'
     | '/alertas'
     | '/cameras'
+    | '/funcionarios'
     | '/ocorrencias'
     | '/setores'
     | '/usuarios'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
     | '/_authenticated/acoes'
     | '/_authenticated/alertas'
     | '/_authenticated/cameras'
+    | '/_authenticated/funcionarios'
     | '/_authenticated/ocorrencias'
     | '/_authenticated/setores'
     | '/_authenticated/usuarios'
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCamerasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/funcionarios': {
+      id: '/_authenticated/funcionarios'
+      path: '/funcionarios'
+      fullPath: '/funcionarios'
+      preLoaderRoute: typeof AuthenticatedFuncionariosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/ocorrencias': {
       id: '/_authenticated/ocorrencias'
       path: '/ocorrencias'
@@ -249,6 +269,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAcoesRoute: typeof AuthenticatedAcoesRoute
   AuthenticatedAlertasRoute: typeof AuthenticatedAlertasRoute
   AuthenticatedCamerasRoute: typeof AuthenticatedCamerasRoute
+  AuthenticatedFuncionariosRoute: typeof AuthenticatedFuncionariosRoute
   AuthenticatedOcorrenciasRoute: typeof AuthenticatedOcorrenciasRoute
   AuthenticatedSetoresRoute: typeof AuthenticatedSetoresRoute
   AuthenticatedUsuariosRoute: typeof AuthenticatedUsuariosRoute
@@ -258,6 +279,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAcoesRoute: AuthenticatedAcoesRoute,
   AuthenticatedAlertasRoute: AuthenticatedAlertasRoute,
   AuthenticatedCamerasRoute: AuthenticatedCamerasRoute,
+  AuthenticatedFuncionariosRoute: AuthenticatedFuncionariosRoute,
   AuthenticatedOcorrenciasRoute: AuthenticatedOcorrenciasRoute,
   AuthenticatedSetoresRoute: AuthenticatedSetoresRoute,
   AuthenticatedUsuariosRoute: AuthenticatedUsuariosRoute,
