@@ -41,7 +41,7 @@ export async function listFuncionarios() {
   return withPhotos(data ?? []);
 }
 
-export async function saveFuncionario(values: { id?: string; codigo: string; nome_completo: string; setor: string; status: string }, photo: File | null) {
+export async function saveFuncionario(values: { id?: string | undefined; codigo: string; nome_completo: string; setor: string; status: string }, photo: File | null) {
   let foto_path: string | undefined;
   if (photo) {
     if (!photo.type.startsWith("image/") || photo.size > 5 * 1024 * 1024) throw new Error("Envie uma imagem de até 5 MB.");

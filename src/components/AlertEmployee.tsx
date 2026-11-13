@@ -13,7 +13,7 @@ export function EmployeePhoto({ f, size = "h-14 w-14" }: { f: Funcionario | null
     : <div className={`${size} flex shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground`}><UserRound className="h-6 w-6" /></div>;
 }
 
-export function AlertEmployeeCard({ alertId, profile, signedIn }: { alertId: string; profile?: AlertProfile; signedIn: boolean }) {
+export function AlertEmployeeCard({ alertId, profile, signedIn }: { alertId: string; profile?: AlertProfile | undefined; signedIn: boolean }) {
   const [open, setOpen] = useState(false);
   if (!signedIn) return <p className="mt-2 text-xs text-muted-foreground">Ficha do funcionário disponível após o login corporativo.</p>;
   return <>
@@ -30,7 +30,7 @@ export function AlertEmployeeCard({ alertId, profile, signedIn }: { alertId: str
   </>;
 }
 
-function LinkDialog({ alertId, profile, onClose }: { alertId: string; profile?: AlertProfile; onClose: () => void }) {
+function LinkDialog({ alertId, profile, onClose }: { alertId: string; profile?: AlertProfile | undefined; onClose: () => void }) {
   const queryClient = useQueryClient();
   const { data: funcs = [], isLoading } = useQuery({ queryKey: ["funcionarios"], queryFn: listFuncionarios });
   const [funcId, setFuncId] = useState(profile?.funcionario?.id ?? "");
