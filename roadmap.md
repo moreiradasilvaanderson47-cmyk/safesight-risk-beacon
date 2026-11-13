@@ -2,10 +2,10 @@
 - [x] Cadastro inicial sem confirmação e Administrador seguro com código privado.
 - [x] Permissões administrativas, 2FA e códigos de recuperação.
 - [x] Dashboard público conectado aos alertas externos com atualização periódica.
-- [ ] Criar capa pública com empresa editável e mover o painel para `/dashboard`.
-- [ ] Adicionar configurações da empresa e acesso corporativo sem segunda senha.
-- [ ] Adicionar guia rápido de câmeras, alertas e níveis de risco.
-- [ ] Cadastrar funcionários com fotos privadas e associá-los manualmente aos alertas.
-- [ ] Exibir ficha do funcionário e área real somente no acesso corporativo.
+- [x] Criar capa pública com empresa editável e mover o painel para `/dashboard`.
+- [x] Adicionar configurações da empresa e acesso corporativo sem segunda senha.
+- [x] Adicionar guia rápido de câmeras, alertas e níveis de risco.
+- [x] Cadastrar funcionários com fotos privadas e associá-los manualmente aos alertas.
+- [x] Exibir ficha do funcionário e área real somente no acesso corporativo.
 - [ ] Testar rotas, regras, cadastro, associação, privacidade e fluxos principais.
 - [ ] Atualizações instantâneas: depende de habilitar Realtime para public.alertas no projeto externo; a chave pública não permite alterar essa configuração.

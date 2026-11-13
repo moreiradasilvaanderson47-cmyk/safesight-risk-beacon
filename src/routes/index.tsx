@@ -1,82 +1,72 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { createClient } from "@supabase/supabase-js";
-import { AlertTriangle, Bell, CheckCircle2, ListChecks, RefreshCw } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
-import { Badge } from "@/components/CrudPage";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowRight, Building2, Cog, KeyRound, Pencil } from "lucide-react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { getExternalAlerts } from "@/lib/store";
-import { EXTERNAL_ALERTS_KEY, EXTERNAL_ALERTS_URL, summarizeExternalAlerts } from "@/lib/external-alerts";
-
-const alertsQuery = queryOptions({
-  queryKey: ["external-dashboard-alerts"],
-  queryFn: () => getExternalAlerts(),
-  refetchInterval: 30_000,
-  staleTime: 10_000,
-});
+import { Input } from "@/components/ui/input";
+import { DEFAULT_COMPANY_NAME, companyQuery, saveCompanyName } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(alertsQuery),
   head: () => ({ meta: [
-    { title: "Dashboard público | Safety Vision" },
-    { name: "description", content: "Indicadores e alertas recentes de segurança do trabalho do Safety Vision." },
-    { property: "og:title", content: "Dashboard público | Safety Vision" },
-    { property: "og:description", content: "Indicadores e alertas recentes de segurança do trabalho." },
+    { title: "Safety Vision | Prevenção de acidentes do trabalho" },
+    { name: "description", content: "Safety Vision: monitoramento de alertas e ações de segurança do trabalho para a sua empresa." },
+    { property: "og:title", content: "Safety Vision" },
+    { property: "og:description", content: "Prevenção de acidentes do trabalho com alertas, câmeras e ações corretivas." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: Dashboard,
+  component: Cover,
 });
 
-function Dashboard() {
-  const { data, isFetching, refetch } = useSuspenseQuery(alertsQuery);
-  const queryClient = useQueryClient();
-  const [live, setLive] = useState(false);
-  useEffect(() => {
-    const client = createClient(EXTERNAL_ALERTS_URL, EXTERNAL_ALERTS_KEY, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    });
-    const channel = client.channel(`dashboard-alertas-${crypto.randomUUID()}`)
-      .on("system", {}, (payload) => {
-        if (payload.extension === "postgres_changes") setLive(payload.status === "ok");
-      })
-      .on("postgres_changes", { event: "*", schema: "public", table: "alertas" }, () => {
-        void queryClient.invalidateQueries({ queryKey: alertsQuery.queryKey });
-      })
-      .subscribe((status) => { if (status !== "SUBSCRIBED") setLive(false); });
-    return () => { void client.removeChannel(channel); };
-  }, [queryClient]);
 
-  const summary = summarizeExternalAlerts(data.alerts);
-  const cards = [
-    { label: "Riscos alta/crítica", value: summary.critical, icon: AlertTriangle, tone: "text-alert" },
-    { label: "Alertas pendentes", value: summary.pending.length, icon: Bell, tone: "text-alert" },
-    { label: "Alertas resolvidos", value: summary.resolved, icon: CheckCircle2, tone: "text-success" },
-    { label: "Total de alertas", value: summary.total, icon: ListChecks, tone: "text-primary" },
-  ];
-  return <AppShell publicView>
-    <div className="space-y-6">
-      <div className="flex items-start justify-between gap-3">
-        <div><h1 className="font-display text-2xl font-bold">Dashboard</h1><p className="text-sm text-muted-foreground">Visão geral da segurança do trabalho</p></div>
-        <Button variant="outline" size="icon" aria-label="Atualizar alertas" title="Atualizar alertas" disabled={isFetching} onClick={() => void refetch()}><RefreshCw className={isFetching ? "h-4 w-4 animate-spin" : "h-4 w-4"} /></Button>
-      </div>
-      <p className="text-xs text-muted-foreground" role="status">{live ? "Conexão de atualizações estabelecida" : "Atualização periódica a cada 30 segundos"}</p>
-      {data.error && <p role="alert" className="border border-border p-4 text-sm text-destructive">{data.error}</p>}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {cards.map(({ label, value, icon: Icon, tone }) => <div key={label} className="rounded-lg border border-border bg-card p-4">
-          <Icon className={`h-5 w-5 ${tone}`} /><p className="mt-3 font-display text-3xl font-bold">{data.error ? "—" : value}</p><p className="text-xs text-muted-foreground">{label}</p>
-        </div>)}
-      </div>
-      <section className="border-t border-border pt-5">
-        <h2 className="mb-3 font-semibold">Alertas pendentes recentes</h2>
-        {!data.error && (summary.pending.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">Nenhum alerta pendente registrado.</p> : <ul className="divide-y divide-border">
-          {summary.pending.slice(0, 5).map((alert) => <li key={alert.id} className="flex items-start justify-between gap-3 py-3 text-sm">
-            <div className="min-w-0"><p className="break-words">{alert.alerta || "Alerta sem descrição"}</p><p className="mt-1 text-xs text-muted-foreground">{alert.criado_em && !Number.isNaN(Date.parse(alert.criado_em)) ? new Date(alert.criado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "Horário não informado"}</p></div>
-            <div className="shrink-0"><Badge value={alert.prioridade || "Não informada"} /></div>
-          </li>)}
-        </ul>)}
-      </section>
+function Cover() {
+  const queryClient = useQueryClient();
+  const { data: company = DEFAULT_COMPANY_NAME } = useQuery(companyQuery);
+  const [signedIn, setSignedIn] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { void supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session)); }, []);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const name = await saveCompanyName(draft);
+      queryClient.setQueryData(companyQuery.queryKey, name);
+      setEditing(false);
+      toast.success("Nome da empresa atualizado.");
+    } catch (err) { toast.error(err instanceof Error ? err.message : "Não foi possível salvar."); }
+    finally { setBusy(false); }
+  }
+
+  return <main className="flex min-h-screen flex-col items-center justify-center bg-sidebar px-4 py-10 text-sidebar-foreground">
+    <div className="flex w-full max-w-md flex-col items-center text-center">
+      <Cog className="h-20 w-20 text-alert motion-safe:animate-[spin_12s_linear_infinite]" aria-hidden />
+      <h1 className="mt-6 font-display text-4xl font-bold sm:text-5xl">Safety Vision</h1>
+      <p className="mt-2 text-sm text-sidebar-foreground/70">Prevenção de acidentes do trabalho</p>
+
+      {editing ? <form onSubmit={submit} className="mt-6 flex w-full gap-2">
+        <Input aria-label="Nome da empresa" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={80} className="bg-background text-foreground" autoFocus />
+        <Button type="submit" disabled={busy}>{busy ? "..." : "Salvar"}</Button>
+        <Button type="button" variant="ghost" onClick={() => setEditing(false)}>Cancelar</Button>
+      </form> : <div className="mt-6 flex items-center gap-2 rounded-full border border-alert/60 px-5 py-2">
+        <Building2 className="h-4 w-4 text-alert" />
+        <span className="font-display text-lg font-semibold tracking-wide">{company}</span>
+        {signedIn && <button aria-label="Editar nome da empresa" title="Editar nome da empresa" onClick={() => { setDraft(company); setEditing(true); }} className="text-sidebar-foreground/70 hover:text-sidebar-foreground"><Pencil className="h-4 w-4" /></button>}
+      </div>}
+
+      <Button asChild size="lg" className="mt-10 w-full bg-alert text-sidebar hover:bg-alert/90">
+        <Link to="/dashboard">Entrar <ArrowRight className="h-4 w-4" /></Link>
+      </Button>
+      <p className="mt-2 text-xs text-sidebar-foreground/60">Senha opcional: o Dashboard abre sem senha.</p>
+
+      <Button asChild variant="ghost" className="mt-6 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground">
+        <Link to="/auth"><KeyRound className="h-4 w-4" />Login corporativo / cadastro</Link>
+      </Button>
+      {!signedIn && <p className="mt-1 text-xs text-sidebar-foreground/60">Entre como Administrador para alterar o nome da empresa.</p>}
     </div>
-  </AppShell>;
+  </main>;
 }
