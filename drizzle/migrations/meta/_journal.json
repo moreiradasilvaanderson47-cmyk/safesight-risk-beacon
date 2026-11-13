@@ -64,6 +64,13 @@
       "when": 1794479779833,
       "tag": "0008_company_employees_alert_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794562023810,
+      "tag": "0009_restrict_profiles_select",
+      "breakpoints": true
     }
   ]
 }
