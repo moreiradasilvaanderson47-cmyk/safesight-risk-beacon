@@ -8,7 +8,18 @@ export type ExternalAlert = {
   status: string | null;
   camera_id: string | null;
   criado_em: string | null;
+  evidencia_local?: string | null;
 };
+
+export function getAlertEvidenceUrl(value: string | null | undefined): string | null {
+  if (!value?.startsWith("http")) return null;
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) ? value : null;
+  } catch {
+    return null;
+  }
+}
 
 function normalize(value: string | null) {
   return (value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
@@ -26,7 +37,7 @@ export async function readExternalAlerts(): Promise<ExternalAlert[]> {
   const pageSize = 500;
   for (let offset = 0; ; offset += pageSize) {
     const url = new URL(`${EXTERNAL_ALERTS_URL}/rest/v1/alertas`);
-    url.searchParams.set("select", "id,alerta,prioridade,status,camera_id,criado_em");
+    url.searchParams.set("select", "id,alerta,prioridade,status,camera_id,criado_em,evidencia_local");
     url.searchParams.set("order", "criado_em.desc.nullslast,id.desc");
     url.searchParams.set("offset", String(offset));
     url.searchParams.set("limit", String(pageSize));

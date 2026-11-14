@@ -20,3 +20,4 @@
 - 2FA recovery codes are stored only as per-user SHA-256 hashes in a service-role-only table; redeeming one removes the user's TOTP factors so they must re-enroll.
 - The public dashboard reads only projected external alert columns through the store data boundary; the existing Cloud client, protected routes and MFA remain unchanged to isolate read-only external data from account administration.
 - External dashboard reads use paginated fetches and a scoped browser Realtime subscription with periodic reconciliation; never copy Cloud auth tokens to the external project.
+- Camera evidence uses a shared HTTP(S)-validated image viewer and external alert query in Dashboard and occurrence history; internal occurrence CRUD stays separate because those rows have no external alert relationship.

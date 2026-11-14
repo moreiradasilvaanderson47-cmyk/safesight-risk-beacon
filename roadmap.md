@@ -1,4 +1,6 @@
 # Safety Vision
+- [x] Exibir evidências HTTP dos alertas recentes e no histórico, com ampliação da foto real.
+- [ ] Verificar fotos no histórico após confirmação 2FA; sessão de teste direcionada à verificação obrigatória.
 - [x] Cadastro inicial sem confirmação e Administrador seguro com código privado.
 - [x] Permissões administrativas, 2FA e códigos de recuperação.
 - [x] Dashboard público conectado aos alertas externos com atualização periódica.

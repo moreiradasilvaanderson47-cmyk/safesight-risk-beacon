@@ -2,7 +2,16 @@ import { useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { confirmSensitiveAction } from "@/lib/mfa";
+import { queryOptions } from "@tanstack/react-query";
+import { getExternalAlerts } from "@/lib/external-alerts.functions";
 export { getExternalAlerts } from "@/lib/external-alerts.functions";
+
+export const externalAlertsQuery = queryOptions({
+  queryKey: ["external-dashboard-alerts"],
+  queryFn: () => getExternalAlerts(),
+  refetchInterval: 30_000,
+  staleTime: 10_000,
+});
 
 /**
  * Camada de dados conectada ao banco (Lovable Cloud).
