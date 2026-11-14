@@ -1,23 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { queryOptions, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createClient } from "@supabase/supabase-js";
 import { AlertTriangle, Bell, CheckCircle2, ListChecks, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Badge } from "@/components/CrudPage";
 import { Button } from "@/components/ui/button";
-import { getExternalAlerts, listAlertProfiles } from "@/lib/store";
+import { externalAlertsQuery as alertsQuery, listAlertProfiles } from "@/lib/store";
+import { AlertEvidence } from "@/components/AlertEvidence";
 import { HelpDialog } from "@/components/HelpDialog";
 import { AlertEmployeeCard } from "@/components/AlertEmployee";
 import { supabase } from "@/integrations/supabase/client";
 import { EXTERNAL_ALERTS_KEY, EXTERNAL_ALERTS_URL, summarizeExternalAlerts } from "@/lib/external-alerts";
-
-const alertsQuery = queryOptions({
-  queryKey: ["external-dashboard-alerts"],
-  queryFn: () => getExternalAlerts(),
-  refetchInterval: 30_000,
-  staleTime: 10_000,
-});
 
 export const Route = createFileRoute("/dashboard")({
   loader: ({ context }) => context.queryClient.ensureQueryData(alertsQuery),
@@ -83,7 +77,7 @@ function Dashboard() {
         <h2 className="mb-3 font-semibold">Alertas pendentes recentes</h2>
         {!data.error && (summary.pending.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">Nenhum alerta pendente registrado.</p> : <ul className="divide-y divide-border">
           {recent.map((alert) => <li key={alert.id} className="flex items-start justify-between gap-3 py-3 text-sm">
-            <div className="min-w-0"><p className="break-words">{alert.alerta || "Alerta sem descrição"}</p><p className="mt-1 text-xs text-muted-foreground">{alert.criado_em && !Number.isNaN(Date.parse(alert.criado_em)) ? new Date(alert.criado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "Horário não informado"}</p><AlertEmployeeCard alertId={alert.id} profile={profiles[alert.id]} signedIn={signedIn} /></div>
+            <div className="min-w-0 flex-1"><p className="break-words">{alert.alerta || "Alerta sem descrição"}</p><p className="mt-1 text-xs text-muted-foreground">{alert.criado_em && !Number.isNaN(Date.parse(alert.criado_em)) ? new Date(alert.criado_em).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "Horário não informado"}</p><AlertEvidence evidence={alert.evidencia_local} description={alert.alerta || "Alerta sem descrição"} /><AlertEmployeeCard alertId={alert.id} profile={profiles[alert.id]} signedIn={signedIn} /></div>
             <div className="shrink-0"><Badge value={alert.prioridade || "Não informada"} /></div>
           </li>)}
         </ul>)}

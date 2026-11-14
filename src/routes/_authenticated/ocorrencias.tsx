@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CrudPage } from "@/components/CrudPage";
 import { CATEGORIAS } from "@/lib/options";
+import { ExternalAlertHistory } from "@/components/ExternalAlertHistory";
+import { externalAlertsQuery } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/ocorrencias")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(externalAlertsQuery),
   head: () => ({
     meta: [
       { title: "Histórico de ocorrências | Safety Vision" },
@@ -14,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/ocorrencias")({
     ],
   }),
   component: () => (
-    <CrudPage
+    <><CrudPage
       title="Histórico de ocorrências"
       subtitle="Incidentes e quase-acidentes registrados"
       collection="ocorrencias"
@@ -28,6 +31,6 @@ export const Route = createFileRoute("/_authenticated/ocorrencias")({
         { name: "status", label: "Status", type: "select", options: ["Aberta", "Em tratamento", "Resolvida"], required: true, filter: true },
         { name: "descricao", label: "Descrição", type: "textarea", hideInTable: true },
       ]}
-    />
+    /><ExternalAlertHistory /></>
   ),
 });

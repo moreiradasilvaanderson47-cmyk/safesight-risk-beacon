@@ -1,4 +1,5 @@
 # Safety Vision
+- [ ] Exibir evidências HTTP dos alertas recentes e no histórico, com ampliação da foto real.
 - [x] Cadastro inicial sem confirmação e Administrador seguro com código privado.
 - [x] Permissões administrativas, 2FA e códigos de recuperação.
 - [x] Dashboard público conectado aos alertas externos com atualização periódica.
