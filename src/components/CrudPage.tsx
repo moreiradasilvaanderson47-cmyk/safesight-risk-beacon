@@ -3,6 +3,7 @@ import { Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { repo, useCollection, type CollectionKey, type Row } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { AlertEvidence } from "@/components/AlertEvidence";
 
 export type Field = {
   name: string;
@@ -126,7 +127,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
                   <tr key={r.id} className="border-t border-border">
                     {tableFields.map((f) => (
                       <td key={f.name} className="px-4 py-3">
-                        {f.type === "select" ? <Badge value={r[f.name] ?? ""} /> : fmt(r[f.name], f.type)}
+                        {f.type === "select" ? <Badge value={r[f.name] ?? ""} /> : <>{fmt(r[f.name], f.type)}{collection === "alertas" && f.name === "horario" && <AlertEvidence evidence={getAlertImage(r)} description={r.descricao || r.categoria || "Alerta"} />}</>}
                       </td>
                     ))}
                     <td className="px-4 py-3 text-right"><RowActions r={r} /></td>
@@ -146,7 +147,7 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
                   {tableFields.slice(1).map((f) => (
                     <div key={f.name}>
                       <dt className="text-muted-foreground">{f.label}</dt>
-                      <dd>{f.type === "select" ? <Badge value={r[f.name] ?? ""} /> : fmt(r[f.name], f.type)}</dd>
+                      <dd>{f.type === "select" ? <Badge value={r[f.name] ?? ""} /> : <>{fmt(r[f.name], f.type)}{collection === "alertas" && f.name === "horario" && <AlertEvidence evidence={getAlertImage(r)} description={r.descricao || r.categoria || "Alerta"} />}</>}</dd>
                     </div>
                   ))}
                 </dl>
@@ -200,6 +201,10 @@ export function CrudPage({ title, subtitle, collection, fields, itemLabel, empty
       </span>
     );
   }
+}
+
+function getAlertImage(row: Row) {
+  return row.foto_url || row.image_url || row.evidencia_url || row.imagem_url || row.evidencia_local || null;
 }
 
 function fmt(v: string | undefined, type?: string) {
